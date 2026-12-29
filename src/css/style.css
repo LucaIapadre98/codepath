@@ -39,6 +39,126 @@ button:disabled {
   min-height: 100vh;
 }
 
+
+/* ==================================
+   SPLASH SCREEN - INITIAL PAGE
+================================== */
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  cursor: pointer;
+  background: #020817;
+  border: none;
+  padding: 0;
+  display: block;
+}
+
+.splash-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s ease;
+}
+
+.splash-screen:hover .splash-image {
+  transform: scale(1.02);
+}
+
+.splash-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 70px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(2, 8, 23, 0.85),
+      rgba(2, 8, 23, 0.15)
+    ),
+    linear-gradient(
+      0deg,
+      rgba(2, 8, 23, 0.75),
+      transparent 65%
+    );
+}
+
+.splash-content {
+  color: white;
+  max-width: 700px;
+}
+
+.splash-label {
+  display: inline-block;
+  color: #43baff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.splash-content h1 {
+  font-size: clamp(35px, 5vw, 65px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.splash-content h1 span {
+  color: #39baff;
+}
+
+.splash-content p {
+  color: #d0e0f5;
+  font-size: 15px;
+  margin-top: 22px;
+}
+
+.splash-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 13px 22px;
+  border: 1px solid #39baff;
+  border-radius: 6px;
+  color: #66caff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.splash-screen:hover .splash-button {
+  background: #168de0;
+  color: white;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .splash-overlay {
+    padding: 30px;
+  }
+
+  .splash-content h1 {
+    font-size: 36px;
+  }
+
+  .splash-content p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .splash-image {
+    object-position: center;
+  }
+}
+
+
 /* SIDEBAR */
 
 .sidebar {

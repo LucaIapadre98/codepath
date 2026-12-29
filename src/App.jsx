@@ -1,5 +1,5 @@
-
 import { useMemo, useState } from "react";
+import coverImage from "./assets/Sicurezza-informatica.png";
 
 const initialEvents = [
   { id: 1, time: "15:42:18", source: "Firewall", event: "Connessioni anomale rilevate", severity: "Critical", ip: "192.168.1.45", status: "Nuovo" },
@@ -29,6 +29,52 @@ const navigation = [
 
 function Icon({ children }) {
   return <span className="icon" aria-hidden="true">{children}</span>;
+}
+
+function SplashScreen({ onEnter }) {
+  return (
+    <div
+      className="splash-screen"
+      onClick={onEnter}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onEnter();
+        }
+      }}
+      aria-label="Entra nel Cyber Security Monitoring"
+    >
+      <img
+        src={coverImage}
+        alt="Cyber Security Monitoring"
+        className="splash-image"
+      />
+
+      <div className="splash-overlay">
+        <div className="splash-content">
+          <span className="splash-label">
+            SECURITY OPERATIONS CENTER
+          </span>
+
+          <h1>
+            CYBER SECURITY
+            <br />
+            <span>MONITORING</span>
+          </h1>
+
+          <p>
+            Clicca in un punto qualsiasi per accedere alla dashboard
+          </p>
+
+          <span className="splash-button">
+            DASHBOARD →
+          </span>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function Sidebar({ active, setActive }) {
@@ -323,6 +369,7 @@ function SystemsPanel() {
 
 function App() {
   const [active, setActive] = useState("Overview");
+  const [entered, setEntered] = useState(false);
   const [events, setEvents] = useState(initialEvents);
   const [refreshCount, setRefreshCount] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
@@ -334,12 +381,22 @@ function App() {
   };
 
   const resolveEvent = (id) => {
-    setEvents((current) =>
-      current.map((event) =>
-        event.id === id ? { ...event, status: "Risolto" } : event
-      )
-    );
-  };
+  setEvents((current) =>
+    current.map((event) =>
+      event.id === id ? { ...event, status: "Risolto" } : event
+    )
+  );
+};
+
+// SCHERMATA INIZIALE
+if (!entered) {
+  return (
+    <SplashScreen
+      onEnter={() => setEntered(true)}
+    />
+  );
+}
+
 
   return (
     <div className="app-shell">
